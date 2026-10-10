@@ -290,6 +290,16 @@
 
         <form id="leadForm">
           <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
+          <div class="service-toggle" role="radiogroup" aria-label="Tipo de serviço">
+            <label class="service-option">
+              <input type="radio" name="service" value="transfer" checked />
+              <span>🚘 Transfer</span>
+            </label>
+            <label class="service-option">
+              <input type="radio" name="service" value="city_tour" />
+              <span>🗺️ City Tour</span>
+            </label>
+          </div>
           <div class="form-row">
             <div class="form-field">
               <label>Nome *</label>
@@ -302,27 +312,138 @@
           </div>
           <div class="form-row">
             <div class="form-field">
-              <label>Local de origem *</label>
-              <input type="text" name="origin" placeholder="Ex: Aeroporto Salgado Filho" required />
+              <label>Adultos *</label>
+              <input type="number" name="adults" placeholder="Ex: 2" min="1" required />
             </div>
             <div class="form-field">
-              <label>Destino *</label>
-              <input type="text" name="destination" placeholder="Ex: Gramado - RS" required />
+              <label>Crianças</label>
+              <input type="number" name="children" placeholder="Ex: 0" min="0" />
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-field">
-              <label>Data desejada *</label>
-              <input type="date" name="date" id="dateField" required />
+          <fieldset class="form-group" id="childrenAgesFields" hidden disabled>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Idade das crianças</label>
+                <input type="text" name="childrenAges" placeholder="Ex: 4 e 7 anos" />
+              </div>
             </div>
-            <div class="form-field">
-              <label>Número de pessoas *</label>
-              <input type="number" name="passengers" placeholder="Ex: 2" min="1" required />
+          </fieldset>
+
+          <fieldset class="form-group" id="transferFields">
+            <p class="form-subtitle">Transfer</p>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Local de origem *</label>
+                <input type="text" name="origin" placeholder="Ex: Aeroporto Salgado Filho ou hotel" required />
+              </div>
+              <div class="form-field">
+                <label>Destino *</label>
+                <input type="text" name="destination" placeholder="Ex: Gramado - RS" required />
+              </div>
             </div>
-          </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Data *</label>
+                <input type="date" name="date" required />
+              </div>
+              <div class="form-field">
+                <label>Horário de busca</label>
+                <input type="time" name="time" />
+              </div>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" name="roundTrip" />
+              <span>Ida e volta</span>
+            </label>
+            <fieldset class="form-group" id="returnFields" hidden disabled>
+              <div class="form-row">
+                <div class="form-field">
+                  <label>Data da volta *</label>
+                  <input type="date" name="returnDate" required />
+                </div>
+                <div class="form-field">
+                  <label>Horário da volta</label>
+                  <input type="time" name="returnTime" />
+                </div>
+              </div>
+            </fieldset>
+
+            <label class="form-check">
+              <input type="checkbox" name="hasFlight" />
+              <span>Vou chegar ou sair de avião (opcional)</span>
+            </label>
+            <fieldset class="form-group form-box" id="flightFields" hidden disabled>
+              <p class="form-subtitle" id="flightTitle">Dados do voo</p>
+              <div class="form-row">
+                <div class="form-field">
+                  <label>Companhia aérea</label>
+                  <input type="text" name="flightAirline" placeholder="Ex: LATAM" />
+                </div>
+                <div class="form-field">
+                  <label>Número do voo</label>
+                  <input type="text" name="flightNumber" placeholder="Ex: LA3456" />
+                </div>
+                <div class="form-field">
+                  <label>Horário do voo</label>
+                  <input type="time" name="flightTime" />
+                </div>
+              </div>
+              <fieldset class="form-group" id="returnFlightFields" hidden disabled>
+                <p class="form-subtitle">Voo de volta</p>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label>Companhia aérea</label>
+                    <input type="text" name="returnFlightAirline" placeholder="Ex: LATAM" />
+                  </div>
+                  <div class="form-field">
+                    <label>Número do voo</label>
+                    <input type="text" name="returnFlightNumber" placeholder="Ex: LA3457" />
+                  </div>
+                  <div class="form-field">
+                    <label>Horário do voo</label>
+                    <input type="time" name="returnFlightTime" />
+                  </div>
+                </div>
+              </fieldset>
+            </fieldset>
+
+            <label class="form-check">
+              <input type="checkbox" name="addTour" />
+              <span>Quero incluir um City Tour</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="form-group" id="tourFields" hidden disabled>
+            <p class="form-subtitle">City Tour</p>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Roteiro *</label>
+                <select name="tourRoute" required>
+                  <option value="">Selecione</option>
+                  <option>Gramado</option>
+                  <option>Canela</option>
+                  <option>Gramado + Canela</option>
+                  <option>Vale dos Vinhedos</option>
+                  <option>Personalizado</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Data do passeio *</label>
+                <input type="date" name="tourDate" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label id="tourPickupLabel">Local de embarque</label>
+                <input type="text" name="tourPickup" placeholder="Hotel ou endereço" />
+              </div>
+            </div>
+          </fieldset>
+
           <div class="form-field">
             <label>Observações</label>
-            <textarea name="message" placeholder="Horário do voo, bagagens extras, necessidades especiais..." rows="3"></textarea>
+            <textarea name="message" placeholder="Bagagens extras, cadeirinha, necessidades especiais..." rows="3"></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-submit">
             Solicitar Orçamento Gratuito →
