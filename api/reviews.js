@@ -1,4 +1,4 @@
-const API_KEY = process.env.GOOGLE_PLACES_API_KEY || 'AIzaSyDGGQVJ7FPzHiza9WgbHTrIof95VELmmBM';
+const API_KEY = process.env.GOOGLE_PLACES_API_KEY;
 
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
