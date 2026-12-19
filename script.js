@@ -211,7 +211,6 @@ function montarPedido(raw) {
       hora: raw.time,
       ida_volta: roundTrip,
       data_volta: roundTrip ? raw.returnDate : '',
-      hora_volta: roundTrip ? raw.returnTime : '',
     }) : undefined,
     voo_ida: compact({
       companhia: t(raw.flightAirline),
@@ -221,7 +220,7 @@ function montarPedido(raw) {
     voo_volta: compact({
       companhia: t(raw.returnFlightAirline),
       numero: t(raw.returnFlightNumber).toUpperCase(),
-      horario: raw.returnFlightTime,
+      horario: roundTrip ? raw.returnTime : '',
     }),
     city_tour: hasTour ? compact({
       roteiro: raw.tourRoute,
@@ -268,7 +267,7 @@ function buildWhatsAppMessage(p) {
       line('Origem', tr.origem),
       line('Destino', tr.destino),
       line(tr.ida_volta ? 'Ida' : 'Data', formatDateBR(tr.data, tr.hora)),
-      line('Volta', formatDateBR(tr.data_volta, tr.hora_volta)),
+      line('Volta', formatDateBR(tr.data_volta)),
     ]);
   }
 
