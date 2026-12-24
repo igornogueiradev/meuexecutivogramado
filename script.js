@@ -90,8 +90,13 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(function(btn) {
   btn.addEventListener('click', trackWhatsAppConversion);
 });
 
-// Telefone BR: aceita com/sem DDI, DDD + 8 ou 9 dígitos
-const PHONE_REGEX = /^(\+?55)?\s*\(?\d{2}\)?\s*\d{4,5}-?\d{4}$/;
+function telefoneValido(valor) {
+  const texto = valor.trim();
+  if (!/^[+\d\s().-]+$/.test(texto)) return false;
+  const digitos = texto.replace(/\D/g, '');
+  if (texto.startsWith('+') || texto.startsWith('00')) return digitos.length >= 8 && digitos.length <= 15;
+  return /^(55)?\d{10,11}$/.test(digitos);
+}
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -110,8 +115,8 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
-  if (!PHONE_REGEX.test((raw.whatsapp || '').trim())) {
-    formMsg.textContent = 'Informe um WhatsApp válido com DDD, ex: (54) 99999-9999.';
+  if (!telefoneValido(raw.whatsapp || '')) {
+    formMsg.textContent = 'Informe um WhatsApp válido com DDD, ex: (54) 99999-9999. De fora do Brasil, use + e o código do país.';
     return;
   }
 

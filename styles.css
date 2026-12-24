@@ -1,7 +1,7 @@
 :root {
   --green: #70885f;
   --dark: #13324a;
-  --muted: #9aa8a5;
+  --muted: #66767a;
   --accent: #e6efe6;
   --max-width: 1100px;
   --radius: 14px;
@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 
 body {
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
   margin: 0;
   color: var(--dark);
   background: #f5f7f5;
@@ -19,7 +19,7 @@ body {
 
 /* ── HERO ── */
 .hero {
-  background: url('/images/hero.jpg') center/130% no-repeat;
+  background: url('/images/hero.webp') center/cover no-repeat;
   padding: 0;
   color: #fff;
   text-align: center;
@@ -83,17 +83,6 @@ h1 {
   flex-wrap: wrap;
 }
 
-/* ── TOP BAR ── */
-.top-bar {
-  background: var(--green);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 9px 16px;
-  text-align: center;
-}
-.top-bar a { color: #fff; text-decoration: underline; }
-
 /* ── HERO EXTRAS ── */
 .hero-label {
   font-size: 12px;
@@ -145,6 +134,9 @@ h1 {
 }
 
 .problema-list li, .solucao-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
   line-height: 1.5;
   color: #444;
@@ -158,6 +150,7 @@ h1 {
 
 .service-badge {
   display: inline-block;
+  align-self: flex-start;
   background: var(--green);
   color: #fff;
   font-size: 11px;
@@ -222,16 +215,6 @@ h1 {
 /* ── STARS ── */
 .stars { font-size: 14px; margin-bottom: 8px; }
 
-/* ── MOTORISTA LABEL ── */
-.motorista-label {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--green);
-  margin-bottom: 4px;
-}
-
 /* ── STATS BAR ── */
 .stats-bar {
   background: var(--dark);
@@ -277,51 +260,6 @@ h2 {
   color: var(--muted);
   font-size: 14px;
   margin: 0 0 20px;
-}
-
-/* ── MOTORISTA ── */
-.motorista-card {
-  display: flex;
-  gap: 28px;
-  align-items: flex-start;
-}
-
-.motorista-foto-wrap {
-  flex-shrink: 0;
-}
-
-.motorista-foto {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid var(--accent);
-}
-
-.motorista-texto h2 { margin-bottom: 10px; }
-
-.motorista-texto p {
-  color: #555;
-  line-height: 1.65;
-  margin: 0 0 14px;
-}
-
-.motorista-items {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.motorista-items li {
-  background: var(--accent);
-  color: var(--dark);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 500;
 }
 
 /* ── SERVICES ── */
@@ -643,6 +581,7 @@ h2 {
 }
 
 .form-card textarea { resize: vertical; }
+.form-card input, .form-card textarea, .form-card select, .btn-submit { font-family: inherit; }
 
 .btn-submit {
   width: 100%;
@@ -810,7 +749,6 @@ h2 {
 }
 .ingresso-item:hover { background: rgba(255,255,255,0.14); }
 
-.ingresso-icon { font-size: 28px; }
 .ingresso-item strong { font-size: 14px; color: white; }
 .ingresso-item span { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.4; }
 
@@ -842,8 +780,6 @@ h2 {
   h1 { font-size: 22px; }
   h2 { font-size: 19px; }
 
-  .motorista-card { flex-direction: column; align-items: center; text-align: center; }
-  .motorista-items { justify-content: center; }
 
   .form-row { flex-direction: column; gap: 0; }
   .form-field { margin-bottom: 12px; }
@@ -863,4 +799,121 @@ h2 {
 
   .ingressos-grid { grid-template-columns: repeat(2, 1fr); }
   .btn-ingressos { font-size: 14px; padding: 12px 20px; }
+}
+
+/* ── ÍCONES ── */
+.ic, .ic-lg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  vertical-align: -3px;
+}
+.ic { width: 17px; height: 17px; }
+.ic-lg { width: 26px; height: 26px; }
+.btn .ic { margin-right: 4px; }
+.problema-list .ic { color: #c0392b; }
+.solucao-list .ic { color: var(--green); }
+.service-icon { color: var(--green); margin-bottom: 6px; }
+.temporada-icon { width: 34px; height: 34px; }
+.ic.star { fill: #f4b400; stroke: #f4b400; width: 15px; height: 15px; }
+.ic.star-off { fill: none; stroke: #c9c9c9; }
+
+/* ── NOTA GOOGLE ── */
+.hero-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+.hero-rating[hidden] { display: none; }
+.hero-rating .rating-stars { display: inline-flex; gap: 1px; }
+.hero-rating .rating-total { color: rgba(255,255,255,0.8); }
+.hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ── CONFIANÇA ── */
+.confianca-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.confianca-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e8f0e8;
+}
+.confianca-item .ic-lg { color: var(--green); }
+.confianca-item strong { display: block; font-size: 15px; margin-bottom: 3px; }
+.confianca-item span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ── FROTA ── */
+.frota-foto {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eef2ee;
+}
+.frota-foto img { display: block; width: 100%; height: auto; }
+.frota-placeholder { display: none; }
+.frota-vazia .frota-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 16 / 6;
+  color: var(--muted);
+  font-size: 14px;
+  border: 2px dashed #d5dfd5;
+  border-radius: 12px;
+}
+.frota-vazia .frota-placeholder .ic-lg { width: 40px; height: 40px; }
+.frota-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+.frota-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f8faf8;
+  text-align: center;
+}
+.frota-item strong { font-size: 15px; }
+.frota-item span { font-size: 13px; color: var(--muted); }
+.frota-item .frota-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--dark);
+  font-weight: 600;
+}
+.frota-obs { font-size: 13px; color: var(--muted); margin: 14px 0 0; text-align: center; }
+
+/* ── RODAPÉ / FORM ── */
+.footer-contatos { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer-contatos span, .footer-contatos a { display: inline-flex; align-items: center; gap: 6px; }
+.footer-legal { font-size: 12px !important; color: rgba(255,255,255,0.55); }
+.form-privacidade { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+
+@media (max-width: 720px) {
+  .frota-grid { grid-template-columns: 1fr; }
+  .footer-contatos { justify-content: center; }
 }

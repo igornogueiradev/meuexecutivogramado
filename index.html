@@ -4,7 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Transfer Aeroporto POA ↔ Gramado | Meu Executivo Gramado</title>
-    <meta name="description" content="Transfer executivo pontual entre o Aeroporto de Porto Alegre e Gramado, Canela e Serra Gaúcha. Motorista profissional, veículo executivo, atendimento 24h. Solicite agora." />
+    <meta name="description" content="Transfer executivo pontual entre o Aeroporto de Porto Alegre e Gramado, Canela e Serra Gaúcha. Motoristas credenciados no CADASTUR, veículos segurados, atendimento 24h. Solicite agora." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/images/hero.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -18,37 +22,62 @@
     </script>
   </head>
   <body>
-
-    <!-- URGÊNCIA TOPO -->
-    <div class="top-bar">
-      🗓 Julho e Natal Luz com alta demanda — <a href="#form">Reserve sua data agora</a>
-    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-badge" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol>
+        <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+        <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+        <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+        <symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></symbol>
+        <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+        <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+        <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      </defs>
+    </svg>
 
     <!-- HERO -->
     <header class="hero">
       <div class="hero-inner">
         <div class="logo-wrap">
-          <img src="/LOGO.png" alt="Meu Executivo Gramado" class="logo" />
+          <img src="/logo.webp" alt="Meu Executivo Gramado" class="logo" width="180" height="180" />
         </div>
 
         <p class="hero-label">Transfer Executivo · Serra Gaúcha</p>
         <h1>Chegue a Gramado com conforto e sem imprevistos</h1>
         <p class="subtitle">
           Transfer pontual entre o Aeroporto de Porto Alegre e a Serra Gaúcha.<br/>
-          Motorista profissional, veículo executivo e atendimento 24h.
+          Motoristas credenciados, veículos segurados e atendimento 24h.
         </p>
 
         <div class="hero-ctas">
-          <a class="btn btn-whatsapp" href="https://wa.me/5554992436396?text=Ol%C3%A1%2C+gostaria+de+um+or%C3%A7amento+para+transfer" target="_blank">
-            💬 Solicitar pelo WhatsApp
+          <a class="btn btn-whatsapp" href="https://wa.me/5554992436396?text=Ol%C3%A1%2C+gostaria+de+um+or%C3%A7amento+para+transfer" target="_blank" rel="noopener">
+            <svg class="ic"><use href="#i-chat"/></svg> Solicitar pelo WhatsApp
           </a>
-          <a class="btn btn-secondary" href="#form">Pedir Orçamento</a>
+          <a class="btn btn-secondary" href="#form">Pedir orçamento</a>
         </div>
 
+        <a class="hero-rating" id="heroRating" href="https://share.google/8B7Civudz68UEOqfz" target="_blank" rel="noopener" hidden>
+          <span class="rating-stars"></span>
+          <strong class="rating-nota"></strong>
+          <span class="rating-total"></span>
+        </a>
+
         <div class="hero-trust">
-          <span>✅ Motorista credenciado</span>
-          <span>⭐ Atendimento 24h</span>
-          <span>🚗 Veículo executivo</span>
+          <span><svg class="ic"><use href="#i-badge"/></svg> Credenciados no CADASTUR</span>
+          <span><svg class="ic"><use href="#i-shield"/></svg> Veículos segurados</span>
+          <span><svg class="ic"><use href="#i-clock"/></svg> Atendimento 24h</span>
         </div>
       </div>
     </header>
@@ -61,41 +90,87 @@
           <div class="problema-col">
             <h2>Cansado de imprevistos no transfer?</h2>
             <ul class="problema-list">
-              <li>❌ Uber cancelado na hora do voo</li>
-              <li>❌ Táxi que não aparece no horário</li>
-              <li>❌ Chegar estressado na viagem de lazer</li>
-              <li>❌ Motorista que não conhece a região</li>
+              <li><svg class="ic"><use href="#i-x"/></svg> Uber cancelado na hora do voo</li>
+              <li><svg class="ic"><use href="#i-x"/></svg> Táxi que não aparece no horário</li>
+              <li><svg class="ic"><use href="#i-x"/></svg> Chegar estressado na viagem de lazer</li>
+              <li><svg class="ic"><use href="#i-x"/></svg> Motorista que não conhece a região</li>
             </ul>
           </div>
           <div class="problema-divider">→</div>
           <div class="solucao-col">
             <h2>Com a Meu Executivo Gramado:</h2>
             <ul class="solucao-list">
-              <li>✅ Confirmação garantida com antecedência</li>
-              <li>✅ Pontualidade em cada viagem</li>
-              <li>✅ Chegue relaxado ao seu destino</li>
-              <li>✅ Motorista local com total conhecimento da região</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Confirmação garantida com antecedência</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Pontualidade em cada viagem</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Chegue relaxado ao seu destino</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> Motorista local com total conhecimento da região</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- MOTORISTA -->
-      <section id="motorista" class="card motorista-card">
-        <div class="motorista-foto-wrap">
-          <img src="/images/motorista.jpg" alt="Igor Nogueira — Motorista Executivo" class="motorista-foto" onerror="this.style.display='none'" />
+      <!-- CONFIANÇA -->
+      <section id="confianca" class="card">
+        <h2>Sua viagem em boas mãos</h2>
+        <p class="section-sub">O que garantimos em cada reserva</p>
+        <div class="confianca-grid">
+          <div class="confianca-item">
+            <svg class="ic-lg"><use href="#i-badge"/></svg>
+            <div><strong>Motoristas credenciados</strong><span>Cadastrados no CADASTUR, o cadastro oficial do Ministério do Turismo</span></div>
+          </div>
+          <div class="confianca-item">
+            <svg class="ic-lg"><use href="#i-shield"/></svg>
+            <div><strong>Veículos segurados</strong><span>Frota climatizada e com seguro em dia</span></div>
+          </div>
+          <div class="confianca-item">
+            <svg class="ic-lg"><use href="#i-file"/></svg>
+            <div><strong>Contrato e voucher</strong><span>Cada reserva tem contrato assinado e voucher com todos os detalhes da viagem</span></div>
+          </div>
+          <div class="confianca-item">
+            <svg class="ic-lg"><use href="#i-plane"/></svg>
+            <div><strong>Acompanhamento do voo</strong><span>Recepção no desembarque, mesmo com atraso, com 1 hora de espera incluída</span></div>
+          </div>
+          <div class="confianca-item">
+            <svg class="ic-lg"><use href="#i-building"/></svg>
+            <div><strong>Empresa formalizada</strong><span>CNPJ 48.552.357/0001-09, sediada em Gramado/RS</span></div>
+          </div>
+          <div class="confianca-item">
+            <svg class="ic-lg"><use href="#i-clock"/></svg>
+            <div><strong>Atendimento 24h</strong><span>Resposta rápida pelo WhatsApp, inclusive para voos de madrugada</span></div>
+          </div>
         </div>
-        <div class="motorista-texto">
-          <p class="motorista-label">Seu motorista</p>
-          <h2>Igor Nogueira</h2>
-          <p>Motorista executivo profissional especializado em transfers e passeios na Serra Gaúcha. Meu compromisso é garantir que cada viagem seja confortável, segura e pontual — do aeroporto até o seu destino.</p>
-          <ul class="motorista-items">
-            <li>🎓 Profissional credenciado</li>
-            <li>🚘 Veículo executivo climatizado</li>
-            <li>📱 Resposta rápida no WhatsApp</li>
-            <li>🗺️ Especialista na Serra Gaúcha</li>
-          </ul>
+      </section>
+
+      <!-- FROTA -->
+      <section id="frota" class="card">
+        <h2>Nossa frota</h2>
+        <p class="section-sub">Um veículo para cada tamanho de grupo</p>
+        <div class="frota-foto">
+          <img src="/images/frota.webp" alt="Frota Meu Executivo Gramado: Nissan Versa, Leapmotor C10 e Chevrolet Spin" loading="lazy"
+               onerror="this.parentElement.classList.add('frota-vazia');this.remove()" />
+          <div class="frota-placeholder">
+            <svg class="ic-lg"><use href="#i-car"/></svg>
+            <span>Foto da frota: Versa · C10 · Spin</span>
+          </div>
         </div>
+        <div class="frota-grid">
+          <div class="frota-item">
+            <strong>Nissan Versa SL</strong>
+            <span>Sedã · preto</span>
+            <span class="frota-cap"><svg class="ic"><use href="#i-users"/></svg> até 4 passageiros</span>
+          </div>
+          <div class="frota-item">
+            <strong>Leapmotor C10</strong>
+            <span>SUV · cinza noturno</span>
+            <span class="frota-cap"><svg class="ic"><use href="#i-users"/></svg> até 4 passageiros</span>
+          </div>
+          <div class="frota-item">
+            <strong>Chevrolet Spin Premier</strong>
+            <span>7 lugares · cinza</span>
+            <span class="frota-cap"><svg class="ic"><use href="#i-users"/></svg> até 6 passageiros</span>
+          </div>
+        </div>
+        <p class="frota-obs">Para grupos maiores, organizamos mais de um veículo. A quantidade de bagagens também define o carro ideal: informe no pedido.</p>
       </section>
 
       <!-- SERVIÇOS -->
@@ -104,26 +179,26 @@
         <p class="section-sub">Soluções de transporte para cada momento da sua viagem</p>
         <div class="services-grid">
           <div class="service service-destaque">
-            <div class="service-icon">✈️</div>
+            <svg class="ic-lg service-icon"><use href="#i-plane"/></svg>
             <strong>Transfer Aeroporto</strong>
             <p>Aeroporto ↔ Gramado / Canela</p>
             <span class="service-badge">Mais solicitado</span>
             <span class="service-price">consulte valores</span>
           </div>
           <div class="service">
-            <div class="service-icon">🏙️</div>
+            <svg class="ic-lg service-icon"><use href="#i-mountain"/></svg>
             <strong>City Tour</strong>
             <p>Principais pontos turísticos de Gramado e Canela</p>
             <span class="service-price">consulte valores</span>
           </div>
           <div class="service">
-            <div class="service-icon">🍷</div>
+            <svg class="ic-lg service-icon"><use href="#i-wine"/></svg>
             <strong>Roteiro Vinícolas</strong>
             <p>Bento Gonçalves e Vale dos Vinhedos</p>
             <span class="service-price">consulte valores</span>
           </div>
           <div class="service">
-            <div class="service-icon">🗺️</div>
+            <svg class="ic-lg service-icon"><use href="#i-compass"/></svg>
             <strong>Passeio Personalizado</strong>
             <p>Monte seu roteiro na Serra Gaúcha</p>
             <span class="service-price">consulte valores</span>
@@ -134,58 +209,26 @@
       <!-- INGRESSOS PARKSNET -->
       <section id="ingressos" class="card ingressos-card">
         <div class="ingressos-header">
-          <span class="ingressos-badge">🎟️ Parceria oficial</span>
+          <span class="ingressos-badge">Parceria oficial</span>
           <h2>Garanta seus ingressos com antecedência</h2>
           <p class="section-sub">Compre online, evite filas e aproveite mais a viagem</p>
         </div>
 
         <div class="ingressos-grid">
-          <div class="ingresso-item">
-            <span class="ingresso-icon">❄️</span>
-            <strong>Snowland</strong>
-            <span>Único parque de neve do Brasil</span>
-          </div>
-          <div class="ingresso-item">
-            <span class="ingresso-icon">🚡</span>
-            <strong>Bondinhos Canela</strong>
-            <span>A melhor vista da Cascata do Caracol</span>
-          </div>
-          <div class="ingresso-item">
-            <span class="ingresso-icon">🪟</span>
-            <strong>Skyglass Canela</strong>
-            <span>1ª plataforma de vidro da América Latina</span>
-          </div>
-          <div class="ingresso-item">
-            <span class="ingresso-icon">🏎️</span>
-            <strong>Hollywood Dream Cars</strong>
-            <span>O glamour dos anos dourados</span>
-          </div>
-          <div class="ingresso-item">
-            <span class="ingresso-icon">🌍</span>
-            <strong>Mini Mundo</strong>
-            <span>O parque mais charmoso de Gramado</span>
-          </div>
-          <div class="ingresso-item">
-            <span class="ingresso-icon">🎭</span>
-            <strong>Dreamland Museu de Cera</strong>
-            <span>O 1º museu de cera da América Latina</span>
-          </div>
-          <div class="ingresso-item">
-            <span class="ingresso-icon">🎄</span>
-            <strong>Aldeia do Papai Noel</strong>
-            <span>O único parque natalino</span>
-          </div>
-          <div class="ingresso-item ingresso-mais">
-            <span class="ingresso-icon">✨</span>
-            <strong>+30 atrações</strong>
-            <span>Snowland, NBA Park, Acquamotion e muito mais</span>
-          </div>
+          <div class="ingresso-item"><strong>Snowland</strong><span>Único parque de neve do Brasil</span></div>
+          <div class="ingresso-item"><strong>Bondinhos Canela</strong><span>A melhor vista da Cascata do Caracol</span></div>
+          <div class="ingresso-item"><strong>Skyglass Canela</strong><span>1ª plataforma de vidro da América Latina</span></div>
+          <div class="ingresso-item"><strong>Hollywood Dream Cars</strong><span>O glamour dos anos dourados</span></div>
+          <div class="ingresso-item"><strong>Mini Mundo</strong><span>O parque mais charmoso de Gramado</span></div>
+          <div class="ingresso-item"><strong>Dreamland Museu de Cera</strong><span>O 1º museu de cera da América Latina</span></div>
+          <div class="ingresso-item"><strong>Aldeia do Papai Noel</strong><span>O único parque natalino</span></div>
+          <div class="ingresso-item ingresso-mais"><strong>+30 atrações</strong><span>Snowland, NBA Park, Acquamotion e muito mais</span></div>
         </div>
 
         <div class="ingressos-cta">
           <a href="https://parksnet.com.br/destino/serra-gaucha?bookingAgency=5125"
              target="_blank" rel="noopener" class="btn btn-ingressos">
-            🎟️ Ver todos os ingressos disponíveis
+            <svg class="ic"><use href="#i-ticket"/></svg> Ver todos os ingressos disponíveis
           </a>
           <p class="ingressos-obs">Você será direcionado ao site oficial ParksNet para compra segura</p>
         </div>
@@ -196,23 +239,23 @@
         <h2>Principais atrações</h2>
         <p class="section-sub">Destinos que você vai conhecer com conforto e segurança</p>
         <div class="gallery-grid">
-          <img src="/images/lago-negro.jpg" alt="Lago Negro" />
-          <img src="/images/rua-coberta.jpg" alt="Rua Coberta" />
-          <img src="/images/snowland.jpg" alt="Snowland" />
-          <img src="/images/catedral.jpg" alt="Catedral de Pedra" />
-          <img src="/images/vinicola.jpg" alt="Vinícola" />
-          <img src="/images/cascata.jpg" alt="Cascata do Caracol" />
+          <img src="/images/lago-negro.webp" alt="Lago Negro" loading="lazy" />
+          <img src="/images/rua-coberta.webp" alt="Rua Coberta" loading="lazy" />
+          <img src="/images/snowland.webp" alt="Snowland" loading="lazy" />
+          <img src="/images/catedral.webp" alt="Catedral de Pedra" loading="lazy" />
+          <img src="/images/vinicola.webp" alt="Vinícola" loading="lazy" />
+          <img src="/images/cascata.webp" alt="Cascata do Caracol" loading="lazy" />
         </div>
       </section>
 
       <!-- DEPOIMENTOS -->
       <section id="testimonials" class="card">
         <h2>O que dizem nossos clientes</h2>
-        <p class="section-sub">Avaliações reais do Google</p>
+        <p class="section-sub" id="reviewsSub">Avaliações reais do Google</p>
         <div id="google-reviews" class="testimonials-grid">
           <p class="reviews-loading">Carregando avaliações...</p>
         </div>
-        <p class="google-note">⭐ Veja todas as avaliações no <a href="https://share.google/8B7Civudz68UEOqfz" target="_blank">Google</a></p>
+        <p class="google-note">Veja todas as avaliações no <a href="https://share.google/8B7Civudz68UEOqfz" target="_blank" rel="noopener">Google</a></p>
       </section>
 
       <!-- INSTAGRAM -->
@@ -222,8 +265,8 @@
             <h2>Siga no Instagram</h2>
             <p class="section-sub">Acompanhe nossos passeios e transfers</p>
           </div>
-          <a href="https://instagram.com/meuexecutivogramado" target="_blank" class="btn btn-instagram">
-            📷 @meuexecutivogramado
+          <a href="https://instagram.com/meuexecutivogramado" target="_blank" rel="noopener" class="btn btn-instagram">
+            <svg class="ic"><use href="#i-insta"/></svg> @meuexecutivogramado
           </a>
         </div>
         <div id="instagram-feed" class="instagram-feed">
@@ -232,13 +275,13 @@
         </div>
       </section>
 
-      <!-- URGÊNCIA -->
+      <!-- ANTECEDÊNCIA -->
       <section class="card temporada-card">
         <div class="temporada-inner">
-          <span class="temporada-icon">📅</span>
+          <svg class="ic-lg temporada-icon"><use href="#i-calendar"/></svg>
           <div>
-            <strong>Alta temporada com agenda limitada</strong>
-            <p>Julho e Natal Luz são os períodos de maior demanda na Serra Gaúcha. Reserve com antecedência para garantir seu transfer na data desejada.</p>
+            <strong>Reserve com antecedência</strong>
+            <p>Julho e Natal Luz são os períodos de maior demanda na Serra Gaúcha. Garanta seu transfer na data desejada.</p>
           </div>
           <a class="btn btn-light" href="#form">Garantir minha data</a>
         </div>
@@ -255,24 +298,28 @@
           </details>
           <details class="faq-item">
             <summary>Quantas pessoas cabem no veículo?</summary>
-            <p>Nosso veículo executivo acomoda confortavelmente até 4 passageiros com bagagens. Para grupos maiores, consulte disponibilidade.</p>
+            <p>Nissan Versa e Leapmotor C10 levam até 4 passageiros; a Chevrolet Spin Premier, até 6. Para grupos maiores, organizamos mais de um veículo.</p>
+            <p>A quantidade de bagagens também define o carro ideal, por isso pedimos essa informação na reserva.</p>
           </details>
           <details class="faq-item">
-            <summary>Política de Agendamento e Cancelamento</summary>
-            <p>Para garantir a reserva, solicitamos um adiantamento de 30% do valor total no momento da confirmação. O restante é pago no dia do serviço pelo meio combinado.</p>
-            <p><strong>Cancelamentos e Remarcações:</strong></p>
-            <p>• <strong>Com 48h ou mais de antecedência:</strong> o valor pago poderá ser utilizado para remarcar o serviço conforme disponibilidade.</p>
-            <p>• <strong>Com menos de 48h ou no-show:</strong> o valor pago não será reembolsado, pois a data e horário estarão reservados exclusivamente para o cliente.</p>
-            <p><strong>Condições Climáticas e Imprevistos:</strong> em situações de mau tempo ou imprevistos que impossibilitem o serviço, o agendamento poderá ser remarcado sem custos adicionais, sujeito à disponibilidade.</p>
-            <p>Após a confirmação do sinal, a reserva é efetivada e você receberá a confirmação com todos os detalhes.</p>
+            <summary>Como funciona a reserva?</summary>
+            <p>Para confirmar a reserva, pedimos uma entrada de 30% do valor total. O saldo é pago no dia do serviço.</p>
+            <p>Depois da confirmação, você preenche um formulário rápido com os dados da viagem e recebe o contrato e o voucher com todos os detalhes.</p>
           </details>
           <details class="faq-item">
-            <summary>Como funciona o pagamento?</summary>
-            <p>Aceitamos Pix, cartão de crédito/débito e dinheiro. O pagamento é combinado diretamente com o motorista.</p>
+            <summary>Posso cancelar ou remarcar?</summary>
+            <p><strong>Com 48h ou mais de antecedência:</strong> você escolhe entre remarcar para outra data (conforme disponibilidade) ou receber de volta o valor integral pago, em até 7 dias úteis.</p>
+            <p><strong>Com menos de 48h ou não comparecimento:</strong> o valor pago não é reembolsado, pois a data e o horário ficaram reservados exclusivamente para você.</p>
+            <p><strong>Cancelamento por nossa parte:</strong> devolvemos o valor integral em até 7 dias úteis, ou remarcamos, se você preferir.</p>
+            <p><strong>Mau tempo ou imprevistos</strong> que impeçam o serviço: remarcação sem custo adicional, conforme disponibilidade.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quais são as formas de pagamento?</summary>
+            <p>Aceitamos Pix, cartão de crédito/débito e dinheiro.</p>
           </details>
           <details class="faq-item">
             <summary>Posso reservar com pouca antecedência?</summary>
-            <p>Fazemos o possível para atender, mas recomendamos reservar com pelo menos 24 horas de antecedência — especialmente em alta temporada.</p>
+            <p>Fazemos o possível para atender, mas recomendamos reservar com pelo menos 24 horas de antecedência, especialmente em alta temporada.</p>
           </details>
         </div>
       </section>
@@ -280,10 +327,10 @@
       <!-- FORMULÁRIO -->
       <section id="form" class="card form-card">
         <h2>Solicite seu orçamento gratuito</h2>
-        <p class="section-sub">Resposta rápida — geralmente em menos de 1 hora</p>
+        <p class="section-sub">Resposta rápida, geralmente em menos de 1 hora</p>
 
-        <a class="btn btn-whatsapp btn-wa-big" href="https://wa.me/5554992436396?text=Ol%C3%A1%2C+gostaria+de+um+or%C3%A7amento+para+transfer" target="_blank">
-          💬 Prefere o WhatsApp? Clique aqui
+        <a class="btn btn-whatsapp btn-wa-big" href="https://wa.me/5554992436396?text=Ol%C3%A1%2C+gostaria+de+um+or%C3%A7amento+para+transfer" target="_blank" rel="noopener">
+          <svg class="ic"><use href="#i-chat"/></svg> Prefere o WhatsApp? Clique aqui
         </a>
 
         <div class="form-divider"><span>ou preencha o formulário</span></div>
@@ -293,11 +340,11 @@
           <div class="service-toggle" role="radiogroup" aria-label="Tipo de serviço">
             <label class="service-option">
               <input type="radio" name="service" value="transfer" checked />
-              <span>🚘 Transfer</span>
+              <span>Transfer</span>
             </label>
             <label class="service-option">
               <input type="radio" name="service" value="city_tour" />
-              <span>🗺️ City Tour</span>
+              <span>City Tour</span>
             </label>
           </div>
           <div class="form-row">
@@ -307,7 +354,7 @@
             </div>
             <div class="form-field">
               <label>WhatsApp *</label>
-              <input type="tel" name="whatsapp" placeholder="(54) 99999-9999" required />
+              <input type="tel" name="whatsapp" placeholder="(54) 99999-9999 ou +54 9 11 1234-5678" required />
             </div>
           </div>
           <div class="form-row">
@@ -442,8 +489,9 @@
             <textarea name="message" placeholder="Bagagens extras, cadeirinha, necessidades especiais..." rows="3"></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-submit">
-            Solicitar Orçamento Gratuito →
+            Solicitar orçamento gratuito →
           </button>
+          <p class="form-privacidade">Seus dados são usados apenas para responder ao seu pedido de orçamento.</p>
           <p id="formMsg" class="form-msg"></p>
         </form>
       </section>
@@ -452,44 +500,65 @@
 
     <footer class="footer">
       <div class="footer-inner container">
-        <img src="/LOGO.png" alt="Meu Executivo Gramado" class="logo-small" />
+        <img src="/logo.webp" alt="Meu Executivo Gramado" class="logo-small" width="56" height="56" loading="lazy" />
         <div>
-          <p><strong>Meu Executivo Gramado</strong> — Transfers e Passeios na Serra Gaúcha</p>
-          <p>📧 meuexecutivogramado@gmail.com &nbsp;|&nbsp; 📞 (54) 99243-6396</p>
-          <p>
-            <a href="https://instagram.com/meuexecutivogramado" target="_blank" class="footer-instagram">
-              📷 @meuexecutivogramado
-            </a>
+          <p><strong>Meu Executivo Gramado</strong> · Transfers e Passeios na Serra Gaúcha</p>
+          <p class="footer-contatos">
+            <span><svg class="ic"><use href="#i-mail"/></svg> meuexecutivogramado@gmail.com</span>
+            <span><svg class="ic"><use href="#i-phone"/></svg> (54) 99243-6396</span>
+            <a href="https://instagram.com/meuexecutivogramado" target="_blank" rel="noopener" class="footer-instagram"><svg class="ic"><use href="#i-insta"/></svg> @meuexecutivogramado</a>
           </p>
+          <p class="footer-legal">Thayná Dantas de Araújo – ME · CNPJ 48.552.357/0001-09 · Rua Piauí, 116, Bairro Dutra, Gramado/RS</p>
         </div>
       </div>
     </footer>
 
-    <a href="https://wa.me/5554992436396?text=Ol%C3%A1%2C+gostaria+de+informa%C3%A7%C3%B5es+sobre+transfers+e+passeios" class="whatsapp-float" target="_blank" title="Falar no WhatsApp">
-      💬 WhatsApp
+    <a href="https://wa.me/5554992436396?text=Ol%C3%A1%2C+gostaria+de+informa%C3%A7%C3%B5es+sobre+transfers+e+passeios" class="whatsapp-float" target="_blank" rel="noopener" title="Falar no WhatsApp">
+      <svg class="ic"><use href="#i-chat"/></svg> WhatsApp
     </a>
 
     <script type="module" src="/script.js"></script>
     <script>
+      function escaparHTML(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function estrelas(n) {
+        var cheias = Math.round(Math.min(Number(n) || 0, 5));
+        return Array.from({ length: 5 }, function (_, i) {
+          return '<svg class="ic star' + (i < cheias ? '' : ' star-off') + '"><use href="#i-star"/></svg>';
+        }).join('');
+      }
       async function carregarReviews() {
         const container = document.getElementById('google-reviews');
+        const vazio = '<p class="reviews-loading">Em breve nossas avaliações aparecerão aqui.</p>';
         try {
           const res = await fetch('/api/reviews');
           const data = await res.json();
+          if (data.rating && data.total) {
+            const nota = Number(data.rating).toFixed(1).replace('.', ',');
+            const total = data.total + (data.total === 1 ? ' avaliação' : ' avaliações') + ' no Google';
+            const badge = document.getElementById('heroRating');
+            badge.querySelector('.rating-stars').innerHTML = estrelas(data.rating);
+            badge.querySelector('.rating-nota').textContent = nota;
+            badge.querySelector('.rating-total').textContent = total;
+            badge.hidden = false;
+            document.getElementById('reviewsSub').textContent = 'Nota ' + nota + ' em ' + total;
+          }
           if (!data.reviews?.length) {
-            container.innerHTML = '<p class="reviews-loading">Em breve nossas avaliações aparecerão aqui. ⭐</p>';
+            container.innerHTML = vazio;
             return;
           }
           container.innerHTML = data.reviews.map(function(r) {
-            const stars = '⭐'.repeat(Math.min(r.rating, 5));
             return '<blockquote class="testimonial">' +
-              '<div class="stars">' + stars + '</div>' +
-              '<p>"' + r.text + '"</p>' +
-              '<footer>— ' + r.author + '</footer>' +
+              '<div class="stars">' + estrelas(r.rating) + '</div>' +
+              '<p>"' + escaparHTML(r.text) + '"</p>' +
+              '<footer>— ' + escaparHTML(r.author) + '</footer>' +
               '</blockquote>';
           }).join('');
         } catch (e) {
-          container.innerHTML = '<p class="reviews-loading">Em breve nossas avaliações aparecerão aqui. ⭐</p>';
+          container.innerHTML = vazio;
         }
       }
       carregarReviews();
