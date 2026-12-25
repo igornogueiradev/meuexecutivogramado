@@ -253,7 +253,7 @@ h2 {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: var(--foto) center / cover no-repeat;
+  background: var(--foto) var(--foto-pos, center) / cover no-repeat;
   transition: transform 0.6s ease;
 }
 .servico::after {
