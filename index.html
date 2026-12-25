@@ -374,7 +374,7 @@
             <figure><img src="/images/catedral.webp" alt="Catedral de Pedra, Canela" loading="lazy" /><figcaption>Catedral de Pedra</figcaption></figure>
             <figure><img src="/images/lago-negro.webp" alt="Lago Negro, Gramado" loading="lazy" /><figcaption>Lago Negro</figcaption></figure>
             <figure><img src="/images/cascata.webp" alt="Cascata do Caracol, Canela" loading="lazy" /><figcaption>Cascata do Caracol</figcaption></figure>
-            <figure><img src="/images/vinicola.webp" alt="Vinícola no Vale dos Vinhedos" loading="lazy" /><figcaption>Vale dos Vinhedos</figcaption></figure>
+            <figure><img src="/images/vinicola.webp" alt="Vinícola Jolimont, Canela" loading="lazy" /><figcaption>Vinícola Jolimont</figcaption></figure>
             <figure><img src="/images/snowland.webp" alt="Snowland, Gramado" loading="lazy" /><figcaption>Snowland</figcaption></figure>
             <figure><img src="/images/rua-coberta.webp" alt="Rua Coberta, Gramado" loading="lazy" /><figcaption>Rua Coberta</figcaption></figure>
           </div>
@@ -417,11 +417,11 @@
               <p><strong>Com 48h ou mais de antecedência:</strong> você escolhe entre remarcar para outra data (conforme disponibilidade) ou receber de volta o valor integral pago, em até 7 dias úteis.</p>
               <p><strong>Com menos de 48h ou não comparecimento:</strong> o valor pago não é reembolsado, pois a data e o horário ficaram reservados exclusivamente para você.</p>
               <p><strong>Cancelamento por nossa parte:</strong> devolvemos o valor integral em até 7 dias úteis, ou remarcamos, se você preferir.</p>
-              <p><strong>Mau tempo ou imprevistos</strong> que impeçam o serviço: remarcação sem custo adicional, conforme disponibilidade.</p>
             </details>
             <details>
               <summary>Quais são as formas de pagamento?</summary>
-              <p>Aceitamos Pix, cartão de crédito/débito e dinheiro.</p>
+              <p><strong>Pix ou transferência bancária.</strong></p>
+              <p><strong>Cartões de débito ou crédito</strong>, com acréscimo da taxa da operadora.</p>
             </details>
             <details>
               <summary>Posso reservar com pouca antecedência?</summary>
@@ -655,8 +655,8 @@
           return '<svg class="ic estrela' + (i < cheias ? '' : ' estrela-vazia') + '"><use href="#i-star"/></svg>';
         }).join('');
       }
-      function preencherNota(el, nota, total) {
-        el.querySelector('.estrelas').innerHTML = estrelas(nota);
+      function preencherNota(el, valor, nota, total) {
+        el.querySelector('.estrelas').innerHTML = estrelas(valor);
         el.querySelector('.nota').textContent = nota;
         el.querySelector('.total').textContent = total;
         el.hidden = false;
@@ -670,8 +670,8 @@
           if (data.rating && data.total) {
             var nota = Number(data.rating).toFixed(1).replace('.', ',');
             var total = data.total + (data.total === 1 ? ' avaliação' : ' avaliações') + ' no Google';
-            preencherNota(document.getElementById('heroRating'), nota, total);
-            preencherNota(document.getElementById('notaGoogle'), nota, total);
+            preencherNota(document.getElementById('heroRating'), data.rating, nota, total);
+            preencherNota(document.getElementById('notaGoogle'), data.rating, nota, total);
           }
           if (!data.reviews || !data.reviews.length) {
             container.innerHTML = vazio;
