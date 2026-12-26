@@ -105,7 +105,7 @@
     <header class="topo" id="topo">
       <div class="topo-inner">
         <a href="#inicio" class="marca" aria-label="Meu Executivo Gramado">
-          <span class="marca-logo"><img src="/logo.webp" alt="" width="44" height="44" /></span>
+          <span class="marca-logo"><img src="/logo-200.webp" alt="" width="44" height="44" /></span>
           <span class="marca-texto"><strong>Meu Executivo</strong><small>Gramado</small></span>
         </a>
         <nav class="menu" aria-label="Seções">
@@ -181,7 +181,7 @@
             <h2>Do aeroporto aos melhores roteiros da Serra</h2>
           </div>
           <div class="servicos">
-            <a class="servico" href="#orcamento" style="--foto: url('/images/transfer.webp'); --foto-pos: center 35%">
+            <a class="servico" href="#orcamento" style="--foto: url('/images/transfer-600.webp'); --foto-pos: center 35%">
               <span class="servico-num">01</span>
               <span class="servico-tag">Mais solicitado</span>
               <div class="servico-texto">
@@ -227,7 +227,7 @@
             <p class="cabecalho-sub">Carros impecáveis, climatizados e segurados, escolhidos de acordo com o tamanho do grupo e das bagagens.</p>
           </div>
           <figure class="frota-foto">
-            <img src="/images/frota.webp" alt="Frota Meu Executivo Gramado: sedã, SUV, 7 lugares e van" width="1752" height="897" loading="lazy" />
+            <img src="/images/frota-1200.webp" srcset="/images/frota-800.webp 800w, /images/frota-1200.webp 1200w, /images/frota.webp 1752w" sizes="(max-width: 1100px) calc(100vw - 40px), 1040px" alt="Frota Meu Executivo Gramado: sedã, SUV, 7 lugares e van" width="1752" height="897" loading="lazy" />
           </figure>
           <ul class="frota-categorias">
             <li>Sedã</li>
@@ -368,12 +368,12 @@
             <a class="link-seta" href="https://instagram.com/meuexecutivogramado" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg> @meuexecutivogramado</a>
           </div>
           <div class="galeria">
-            <figure><img src="/images/catedral.webp" alt="Igreja São Pedro, Canela" loading="lazy" /><figcaption>Igreja São Pedro</figcaption></figure>
-            <figure><img src="/images/lago-negro.webp" alt="Lago Negro, Gramado" loading="lazy" /><figcaption>Lago Negro</figcaption></figure>
-            <figure><img src="/images/cascata.webp" alt="Cascata do Caracol, Canela" loading="lazy" /><figcaption>Cascata do Caracol</figcaption></figure>
-            <figure><img src="/images/vinicola.webp" alt="Vinícola Jolimont, Canela" loading="lazy" /><figcaption>Vinícola Jolimont</figcaption></figure>
-            <figure><img src="/images/snowland.webp" alt="Snowland, Gramado" loading="lazy" /><figcaption>Snowland</figcaption></figure>
-            <figure><img src="/images/rua-coberta.webp" alt="Rua Coberta, Gramado" loading="lazy" /><figcaption>Rua Coberta</figcaption></figure>
+            <figure><img src="/images/catedral.webp" width="700" height="466" alt="Igreja São Pedro, Canela" loading="lazy" /><figcaption>Igreja São Pedro</figcaption></figure>
+            <figure><img src="/images/lago-negro.webp" width="700" height="467" alt="Lago Negro, Gramado" loading="lazy" /><figcaption>Lago Negro</figcaption></figure>
+            <figure><img src="/images/cascata.webp" width="700" height="393" alt="Cascata do Caracol, Canela" loading="lazy" /><figcaption>Cascata do Caracol</figcaption></figure>
+            <figure><img src="/images/vinicola.webp" width="700" height="525" alt="Vinícola Jolimont, Canela" loading="lazy" /><figcaption>Vinícola Jolimont</figcaption></figure>
+            <figure><img src="/images/snowland.webp" width="700" height="525" alt="Snowland, Gramado" loading="lazy" /><figcaption>Snowland</figcaption></figure>
+            <figure><img src="/images/rua-coberta.webp" width="700" height="467" alt="Rua Coberta, Gramado" loading="lazy" /><figcaption>Rua Coberta</figcaption></figure>
           </div>
           <div class="ingressos">
             <svg class="ic"><use href="#i-ticket"/></svg>
@@ -448,7 +448,7 @@
           </div>
 
           <form id="leadForm" class="form-card">
-            <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
+            <input type="text" name="website" aria-label="Não preencha este campo" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
             <div class="service-toggle" role="radiogroup" aria-label="Tipo de serviço">
               <label class="service-option">
                 <input type="radio" name="service" value="transfer" checked />
@@ -461,29 +461,29 @@
             </div>
             <div class="form-row">
               <div class="form-field">
-                <label>Nome *</label>
-                <input type="text" name="name" placeholder="Seu nome completo" required />
+                <label for="f-name">Nome *</label>
+                <input id="f-name" type="text" name="name" placeholder="Seu nome completo" required />
               </div>
               <div class="form-field">
-                <label>WhatsApp *</label>
-                <input type="tel" name="whatsapp" placeholder="Com DDD, ou + código do país" required />
+                <label for="f-whatsapp">WhatsApp *</label>
+                <input id="f-whatsapp" type="tel" name="whatsapp" placeholder="Com DDD, ou + código do país" required />
               </div>
             </div>
             <div class="form-row">
               <div class="form-field">
-                <label>Adultos *</label>
-                <input type="number" name="adults" placeholder="Ex: 2" min="1" required />
+                <label for="f-adults">Adultos *</label>
+                <input id="f-adults" type="number" name="adults" placeholder="Ex: 2" min="1" required />
               </div>
               <div class="form-field">
-                <label>Crianças</label>
-                <input type="number" name="children" placeholder="Ex: 0" min="0" />
+                <label for="f-children">Crianças</label>
+                <input id="f-children" type="number" name="children" placeholder="Ex: 0" min="0" />
               </div>
             </div>
             <fieldset class="form-group" id="childrenAgesFields" hidden disabled>
               <div class="form-row">
                 <div class="form-field">
-                  <label>Idade das crianças</label>
-                  <input type="text" name="childrenAges" placeholder="Ex: 4 e 7 anos" />
+                  <label for="f-childrenAges">Idade das crianças</label>
+                  <input id="f-childrenAges" type="text" name="childrenAges" placeholder="Ex: 4 e 7 anos" />
                 </div>
               </div>
             </fieldset>
@@ -492,22 +492,22 @@
               <p class="form-subtitle">Transfer</p>
               <div class="form-row">
                 <div class="form-field">
-                  <label>Local de origem *</label>
-                  <input type="text" name="origin" placeholder="Ex: Aeroporto Salgado Filho ou hotel" required />
+                  <label for="f-origin">Local de origem *</label>
+                  <input id="f-origin" type="text" name="origin" placeholder="Ex: Aeroporto Salgado Filho ou hotel" required />
                 </div>
                 <div class="form-field">
-                  <label>Destino *</label>
-                  <input type="text" name="destination" placeholder="Ex: Gramado - RS" required />
+                  <label for="f-destination">Destino *</label>
+                  <input id="f-destination" type="text" name="destination" placeholder="Ex: Gramado - RS" required />
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-field">
-                  <label>Data *</label>
-                  <input type="date" name="date" required />
+                  <label for="f-date">Data *</label>
+                  <input id="f-date" type="date" name="date" required />
                 </div>
                 <div class="form-field">
-                  <label>Horário de busca</label>
-                  <input type="time" name="time" />
+                  <label for="f-time">Horário de busca</label>
+                  <input id="f-time" type="time" name="time" />
                 </div>
               </div>
 
@@ -518,12 +518,12 @@
               <fieldset class="form-group" id="returnFields" hidden disabled>
                 <div class="form-row">
                   <div class="form-field">
-                    <label>Data da volta *</label>
-                    <input type="date" name="returnDate" required />
+                    <label for="f-returnDate">Data da volta *</label>
+                    <input id="f-returnDate" type="date" name="returnDate" required />
                   </div>
                   <div class="form-field">
-                    <label>Horário do voo de volta</label>
-                    <input type="time" name="returnTime" />
+                    <label for="f-returnTime">Horário do voo de volta</label>
+                    <input id="f-returnTime" type="time" name="returnTime" />
                   </div>
                 </div>
               </fieldset>
@@ -536,28 +536,28 @@
                 <p class="form-subtitle" id="flightTitle">Dados do voo</p>
                 <div class="form-row">
                   <div class="form-field">
-                    <label>Companhia aérea</label>
-                    <input type="text" name="flightAirline" placeholder="Ex: LATAM" />
+                    <label for="f-flightAirline">Companhia aérea</label>
+                    <input id="f-flightAirline" type="text" name="flightAirline" placeholder="Ex: LATAM" />
                   </div>
                   <div class="form-field">
-                    <label>Número do voo</label>
-                    <input type="text" name="flightNumber" placeholder="Ex: LA3456" />
+                    <label for="f-flightNumber">Número do voo</label>
+                    <input id="f-flightNumber" type="text" name="flightNumber" placeholder="Ex: LA3456" />
                   </div>
                   <div class="form-field">
-                    <label>Horário do voo</label>
-                    <input type="time" name="flightTime" />
+                    <label for="f-flightTime">Horário do voo</label>
+                    <input id="f-flightTime" type="time" name="flightTime" />
                   </div>
                 </div>
                 <fieldset class="form-group" id="returnFlightFields" hidden disabled>
                   <p class="form-subtitle">Voo de volta</p>
                   <div class="form-row">
                     <div class="form-field">
-                      <label>Companhia aérea</label>
-                      <input type="text" name="returnFlightAirline" placeholder="Ex: LATAM" />
+                      <label for="f-returnFlightAirline">Companhia aérea</label>
+                      <input id="f-returnFlightAirline" type="text" name="returnFlightAirline" placeholder="Ex: LATAM" />
                     </div>
                     <div class="form-field">
-                      <label>Número do voo</label>
-                      <input type="text" name="returnFlightNumber" placeholder="Ex: LA3457" />
+                      <label for="f-returnFlightNumber">Número do voo</label>
+                      <input id="f-returnFlightNumber" type="text" name="returnFlightNumber" placeholder="Ex: LA3457" />
                     </div>
                   </div>
                 </fieldset>
@@ -573,8 +573,8 @@
               <p class="form-subtitle">City Tour</p>
               <div class="form-row">
                 <div class="form-field">
-                  <label>Roteiro *</label>
-                  <select name="tourRoute" required>
+                  <label for="f-tourRoute">Roteiro *</label>
+                  <select id="f-tourRoute" name="tourRoute" required>
                     <option value="">Selecione</option>
                     <option>Gramado</option>
                     <option>Canela</option>
@@ -584,21 +584,21 @@
                   </select>
                 </div>
                 <div class="form-field">
-                  <label>Data do passeio *</label>
-                  <input type="date" name="tourDate" required />
+                  <label for="f-tourDate">Data do passeio *</label>
+                  <input id="f-tourDate" type="date" name="tourDate" required />
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-field">
-                  <label id="tourPickupLabel">Local de embarque</label>
-                  <input type="text" name="tourPickup" placeholder="Hotel ou endereço" />
+                  <label id="tourPickupLabel" for="f-tourPickup">Local de embarque</label>
+                  <input id="f-tourPickup" type="text" name="tourPickup" placeholder="Hotel ou endereço" />
                 </div>
               </div>
             </fieldset>
 
             <div class="form-field">
-              <label>Observações</label>
-              <textarea name="message" placeholder="Bagagens extras, cadeirinha, necessidades especiais..." rows="3"></textarea>
+              <label for="f-message">Observações</label>
+              <textarea id="f-message" name="message" placeholder="Bagagens extras, cadeirinha, necessidades especiais..." rows="3"></textarea>
             </div>
             <button type="submit" class="btn btn-submit">
               Solicitar orçamento <svg class="ic"><use href="#i-arrow"/></svg>
@@ -614,7 +614,7 @@
     <footer class="rodape">
       <div class="wrap rodape-inner">
         <div class="rodape-marca">
-          <span class="rodape-logo"><img src="/logo.webp" alt="Meu Executivo Gramado" width="64" height="64" loading="lazy" /></span>
+          <span class="rodape-logo"><img src="/logo-200.webp" alt="Meu Executivo Gramado" width="64" height="64" loading="lazy" /></span>
           <div>
             <strong>Meu Executivo Gramado</strong>
             <span>Transfer executivo, city tours e roteiros na Serra Gaúcha</span>
