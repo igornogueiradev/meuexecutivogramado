@@ -650,7 +650,10 @@ h2 {
   .hero-pilares > div { padding-top: 16px; font-size: 12px; }
   .marca-texto strong { font-size: 17px; }
   .marca-logo { width: 40px; height: 40px; }
-  .btn-topo { padding: 10px 16px; }
+  .btn-topo { padding: 10px 14px; font-size: 13px; white-space: nowrap; }
+  .btn-topo .ic { display: none; }
+  .marca { gap: 10px; }
+  .marca-texto strong { white-space: nowrap; }
   .servicos { grid-template-columns: 1fr; }
   .servico { min-height: 320px; }
   .passos { grid-template-columns: 1fr; }
@@ -665,6 +668,15 @@ h2 {
   .whatsapp-float { padding: 15px; }
   .whatsapp-float span { display: none; }
   .whatsapp-float .ic { width: 24px; height: 24px; }
+}
+
+@media (max-width: 360px) {
+  .marca-texto strong { font-size: 15px; }
+  .marca-texto small { letter-spacing: 3px; }
+  .marca-logo { width: 36px; height: 36px; }
+  .btn-topo { padding: 9px 11px; font-size: 12px; }
+  .topo-inner { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .marca { gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
