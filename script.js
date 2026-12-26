@@ -1,18 +1,29 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
-
 const firebaseConfig = {
   apiKey: 'AIzaSyBZdRAPi_Ymypy5q0KyO31RupaETBAYelI',
   authDomain: 'serraconecta-1737c.firebaseapp.com',
   projectId: 'serraconecta-1737c',
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+let firestore;
+function carregarFirestore() {
+  if (!firestore) {
+    firestore = Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js'),
+    ])
+      .then(([{ initializeApp }, fs]) => ({ db: fs.getFirestore(initializeApp(firebaseConfig)), fs }))
+      .catch((err) => { firestore = undefined; throw err; });
+  }
+  return firestore;
+}
 
 const form = document.getElementById('leadForm');
 const formMsg = document.getElementById('formMsg');
 const waBtn = document.getElementById('whatsappForm');
+
+['focusin', 'pointerdown'].forEach((evento) => {
+  form.addEventListener(evento, () => { carregarFirestore().catch(() => {}); }, { once: true });
+});
 
 // Data de hoje no fuso do visitante (toISOString sozinho usa UTC e, à noite
 // no Brasil, já devolveria o dia seguinte).
@@ -155,7 +166,8 @@ form.addEventListener('submit', async (e) => {
 
   // Salva no Firestore (painel Meu Executivo Gramado)
   try {
-    await addDoc(collection(db, 'leads'), lead);
+    const { db, fs } = await carregarFirestore();
+    await fs.addDoc(fs.collection(db, 'leads'), lead);
   } catch (err) {
     console.error('Firestore:', err);
   }
