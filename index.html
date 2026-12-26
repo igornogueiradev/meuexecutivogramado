@@ -48,6 +48,11 @@
         "sameAs": ["https://instagram.com/meuexecutivogramado"]
       }
     </script>
+    <script>
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anima');
+      }
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18213765427"></script>
     <script>
@@ -652,6 +657,7 @@
             var total = data.total + (data.total === 1 ? ' avaliação' : ' avaliações') + ' no Google';
             preencherNota(document.getElementById('heroRating'), data.rating, nota, total);
             preencherNota(document.getElementById('notaGoogle'), data.rating, nota, total);
+            prepararNota(document.getElementById('notaGoogle'), data.rating);
           }
           if (!data.reviews || !data.reviews.length) {
             container.innerHTML = vazio;
@@ -668,7 +674,63 @@
           container.innerHTML = vazio;
         }
       }
+      function prepararNota(el, valor) {
+        if (!document.documentElement.classList.contains('anima')) return;
+        var alvo = Number(valor) || 0;
+        var nota = el.querySelector('.nota');
+        nota.textContent = '0,0';
+        var obs = new IntersectionObserver(function (itens) {
+          if (!itens[0].isIntersecting) return;
+          obs.disconnect();
+          el.querySelectorAll('.estrela').forEach(function (s, i) { s.style.setProperty('--i', i); });
+          el.classList.add('nota-anima');
+          var inicio = null;
+          function passo(t) {
+            if (inicio === null) inicio = t;
+            var p = Math.min((t - inicio) / 1200, 1);
+            nota.textContent = (alvo * (1 - Math.pow(1 - p, 3))).toFixed(1).replace('.', ',');
+            if (p < 1) requestAnimationFrame(passo);
+          }
+          requestAnimationFrame(passo);
+        }, { threshold: 0.6 });
+        obs.observe(el);
+      }
       carregarReviews();
+
+      (function () {
+        if (!document.documentElement.classList.contains('anima')) return;
+        var grupos = ['.lista-check > li', '.servicos > *', '.frota-categorias > li', '.passos > *', '.padrao > *', '.empresas-lista > li', '.galeria > figure', '.faq > details'];
+        var soltos = ['.cabecalho', '.manifesto > div:first-child', '.manifesto .lead', '.frota-foto', '.frota-obs', '.empresas > div:first-child', '.avaliacoes-resumo', '.depoimentos', '.ingressos', '.duvidas > div:first-child', '.orcamento-texto'];
+        var alvos = [];
+        soltos.forEach(function (sel) {
+          document.querySelectorAll(sel).forEach(function (el) { alvos.push(el); });
+        });
+        grupos.forEach(function (sel) {
+          document.querySelectorAll(sel).forEach(function (el, i) {
+            el.style.setProperty('--i', Math.min(i, 5));
+            alvos.push(el);
+          });
+        });
+        var obs = new IntersectionObserver(function (itens) {
+          itens.forEach(function (item) {
+            if (!item.isIntersecting) return;
+            var el = item.target;
+            obs.unobserve(el);
+            el.classList.add('visivel');
+            if (el.classList.contains('frota-foto')) return;
+            el.addEventListener('transitionend', function fim(e) {
+              if (e.target !== el || e.propertyName !== 'transform') return;
+              el.removeEventListener('transitionend', fim);
+              el.classList.remove('revela', 'visivel');
+              el.style.removeProperty('--i');
+            });
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        alvos.forEach(function (el) {
+          el.classList.add('revela');
+          obs.observe(el);
+        });
+      })();
     </script>
   </body>
 </html>

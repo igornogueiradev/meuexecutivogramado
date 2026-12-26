@@ -158,6 +158,15 @@ h2 {
   flex-direction: column;
   justify-content: flex-end;
   color: #fff;
+  background: var(--tinta);
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
     linear-gradient(90deg, rgba(11,26,40,0.94) 0%, rgba(11,26,40,0.78) 45%, rgba(11,26,40,0.35) 100%),
     linear-gradient(0deg, rgba(11,26,40,0.95) 0%, rgba(11,26,40,0) 40%),
@@ -639,7 +648,7 @@ h2 {
 
 @media (max-width: 720px) {
   .wrap, .topo-inner, .hero-inner, .hero-pilares { padding-left: 20px; padding-right: 20px; }
-  .hero {
+  .hero::before {
     background:
       linear-gradient(180deg, rgba(11,26,40,0.55) 0%, rgba(11,26,40,0.7) 40%, rgba(11,26,40,0.97) 78%),
       url('/images/capa-mobile.webp') center top / cover no-repeat var(--tinta);
@@ -679,7 +688,46 @@ h2 {
   .marca { gap: 8px; }
 }
 
+/* ── ANIMAÇÕES ── */
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes estrela-acende {
+  0% { opacity: 0; transform: scale(0.3) rotate(-35deg); }
+  70% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 1; transform: none; }
+}
+.anima .hero::before { animation: hero-zoom 2.6s cubic-bezier(0.2, 0.6, 0.2, 1) backwards; }
+.anima .hero-inner > *, .anima .hero-pilares > div { animation: subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.anima .hero-inner > :nth-child(1) { animation-delay: 0.15s; }
+.anima .hero-inner > :nth-child(2) { animation-delay: 0.3s; }
+.anima .hero-inner > :nth-child(3) { animation-delay: 0.45s; }
+.anima .hero-inner > :nth-child(4) { animation-delay: 0.6s; }
+.anima .hero-inner > :nth-child(5) { animation-delay: 0.75s; }
+.anima .hero-pilares > div:nth-child(1) { animation-delay: 0.85s; }
+.anima .hero-pilares > div:nth-child(2) { animation-delay: 0.95s; }
+.anima .hero-pilares > div:nth-child(3) { animation-delay: 1.05s; }
+.anima .hero-pilares > div:nth-child(4) { animation-delay: 1.15s; }
+.anima .revela {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.anima .revela.visivel { opacity: 1; transform: none; }
+.anima .frota-foto.revela { opacity: 1; transform: none; }
+.anima .frota-foto.revela img {
+  opacity: 0;
+  transform: translateX(-70px) scale(0.97);
+  transition: opacity 1s ease, transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.anima .frota-foto.revela::before { opacity: 0; transition: opacity 1.4s ease 0.4s; }
+.anima .frota-foto.revela.visivel img { opacity: 1; transform: none; }
+.anima .frota-foto.revela.visivel::before { opacity: 1; }
+.anima #notaGoogle:not(.nota-anima) .estrela { opacity: 0; }
+.nota-anima .estrela { animation: estrela-acende 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--i, 0) * 130ms + 0.15s); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  *, *::before { animation: none !important; }
 }
